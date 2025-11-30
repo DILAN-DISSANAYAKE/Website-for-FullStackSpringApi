@@ -1,0 +1,305 @@
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --success-color: #4cc9f0;
+    --info-color: #4895ef;
+    --warning-color: #f72585;
+    --light-color: #f8f9fa;
+    --dark-color: #212529;
+    
+    --bg-color: #f5f7fb;
+    --card-bg: #ffffff;
+    --text-color: #212529;
+    --header-bg: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    --footer-bg: linear-gradient(135deg, var(--dark-color), #343a40);
+    --border-color: #dee2e6;
+    --input-bg: #ffffff;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1d28;
+    --card-bg: #2d3748;
+    --text-color: #e2e8f0;
+    --header-bg: linear-gradient(135deg, #2d3748, #4a5568);
+    --footer-bg: linear-gradient(135deg, #2d3748, #4a5568);
+    --border-color: #4a5568;
+    --input-bg: #2d3748;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background-color: #4cc9f0;
+    border-color: #4cc9f0;
+}
+
+.btn-success:hover {
+    background-color: #3a9fc5;
+    border-color: #3a9fc5;
+}
+
+.btn-info {
+    background-color: var(--info-color);
+    border-color: var(--info-color);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #d41c6c;
+    border-color: #d41c6c;
+    color: white;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+}
+
+.form-label {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+header {
+    background: var(--header-bg);
+}
+
+footer {
+    background: var(--footer-bg);
+}
+
+#randomScroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+#randomScroll::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 10px;
+}
+
+#randomScroll::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+#randomScroll::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+.customer-card {
+    min-width: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+.customer-card img {
+    height: 200px;
+    object-fit: cover;
+    width: 100%;
+    object-position: top;
+}
+
+.customer-card .card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.customer-card .card-title {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.customer-card .card-text {
+    color: var(--text-color);
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.alert-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1050;
+    min-width: 300px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.form-check-input {
+    width: 3rem;
+    height: 1.5rem;
+    border: 2px solid #6c757d;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-label {
+    color: white !important;
+}
+
+.form-switch .form-check-input {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+}
+
+.form-switch .form-check-input:focus {
+    border-color: rgba(67, 97, 238, 0.25);
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(67, 97, 238, 0.25);
+}
+
+[data-theme="dark"] .card-header {
+    background-color: #374151 !important;
+    border-bottom: 1px solid #4b5563;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .text-secondary {
+    color: #d1d5db !important;
+}
+
+[data-theme="dark"] .text-primary {
+    color: #60a5fa !important;
+}
+
+[data-theme="dark"] .bg-white {
+    background-color: #374151 !important;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: #1f2937 !important;
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .alert-warning {
+    background-color: #7c2d12;
+    border-color: #9a3412;
+    color: #fed7aa;
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: #9ca3af;
+}
+
+[data-theme="dark"] .text-muted {
+    color: #9ca3af !important;
+}
+
+[data-theme="dark"] .card-title {
+    color: var(--text-color) !important;
+}
+
+[data-theme="dark"] .card-text {
+    color: var(--text-color) !important;
+}
+
+#searchCard .card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+#searchCard .card-header {
+    background-color: var(--card-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color) !important;
+}
+
+#searchCard .card-title {
+    color: var(--text-color) !important;
+}
+
+#searchCard .card-text {
+    color: var(--text-color) !important;
+}
+
+#searchCard .text-muted {
+    color: #9ca3af !important;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    
+    .customer-card {
+        min-width: 260px;
+        height: 360px;
+    }
+    
+    .customer-card img {
+        height: 180px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+    
+    header h1 {
+        font-size: 1.1rem;
+    }
+}

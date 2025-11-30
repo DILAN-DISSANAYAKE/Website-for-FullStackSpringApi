@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-light">
+    <header class="bg-primary text-white py-3 shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+                <h1 class="h4 mb-0 me-4">Product Management System</h1>
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-people me-1"></i>Go to Customers
+                </a>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="me-2 d-none d-sm-inline">Theme</span>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="themeToggle">
+                    <label class="form-check-label" for="themeToggle">
+                        <i class="bi bi-sun-fill"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 text-secondary">Product Catalog</h2>
+                <button id="loadMoreBtn" class="btn btn-primary" onclick="loadRandomProducts()">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Refresh Products
+                </button>
+            </div>
+            <div id="randomScroll" class="d-flex overflow-auto gap-3 py-2 px-1">
+                <!-- Product cards here -->
+            </div>
+        </section>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h3 class="h5 mb-0 text-primary">Product Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="productForm" class="row g-3">
+                            <div class="col-md-6">
+                                <label for="nameField" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="nameField" required>
+                                <div class="invalid-feedback">
+                                    Valid product name is required.
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="priceField" class="form-label">Price ($)</label>
+                                <input type="number" class="form-control" id="priceField" step="0.01" required>
+                                <div class="invalid-feedback">
+                                    Valid price is required.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="qtyField" class="form-label">Quantity</label>
+                                <input type="number" class="form-control" id="qtyField" placeholder="Ex: 100" required>
+                                <div class="invalid-feedback">
+                                    Please enter quantity.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="imgUrl" class="form-label">Image URL</label>
+                                <input type="text" class="form-control" id="imgUrl" required>
+                                <div class="invalid-feedback">
+                                    Image URL is required.
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="idField" class="form-label">Product ID</label>
+                                <input type="text" class="form-control" id="idField" placeholder="Required for Search, Update & Delete (Format: P001)">
+                                <div class="invalid-feedback">
+                                    Valid ID is required for this operation.
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-white py-3">
+                        <h3 class="h5 mb-0 text-primary">Actions</h3>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <button id="addProduct" class="btn btn-success w-100 py-2" onclick="addProductToBackend('add')">
+                                    <i class="bi bi-plus-circle me-2"></i>Add Product
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button id="searchProduct" class="btn btn-info w-100 py-2 text-white" onclick="loadProductById()">
+                                    <i class="bi bi-search me-2"></i>Search Product
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button id="updateProduct" class="btn btn-warning w-100 py-2" onclick="addProductToBackend('update')">
+                                    <i class="bi bi-pencil-square me-2"></i>Update Product
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button id="deleteProduct" class="btn btn-danger w-100 py-2" onclick="deleteProductFromBackend()">
+                                    <i class="bi bi-trash me-2"></i>Delete Product
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="searchCard" class="mt-4">
+                            <!-- Search result here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2023 Product Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/product.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true
+            });
+            initializeThemeToggle();
+        });
+    </script>
+</body>
+
+</html>
